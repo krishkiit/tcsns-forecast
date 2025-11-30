@@ -173,10 +173,12 @@ def predict_long() -> Dict[str, Any]:
     """
     model = load_model(LONG_MODEL_PATH)
     if model is None:
+        logger.error("Long model not found when calling /predict/long")
         raise HTTPException(status_code=404, detail="Long model not found")
 
     row, last_date, last_close = get_last_feature_row("dataset_long", FEATURE_COLS)
     if row is None:
+        logger.warning("No feature row in dataset_long for /predict/long")
         raise HTTPException(status_code=404, detail="No valid feature row found in dataset_long")
 
     try:
