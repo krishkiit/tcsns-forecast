@@ -1,0 +1,9 @@
+venv/
+.env
+logs/
+models/
+figures/
+plots/
+__pycache__/
+.ipynb_checkpoints/
+anaconda_projects/
